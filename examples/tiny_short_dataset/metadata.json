@@ -1,0 +1,18 @@
+{
+  "name": "platform_short_mixed_n3",
+  "purpose": "lightweight short sep-loc dataset for code optimization platform",
+  "n_sources": 3,
+  "n_sensors": 9,
+  "fs_hz": 12000.0,
+  "n_samples": 4800,
+  "duration_s": 0.4,
+  "n_train": 48,
+  "n_val": 16,
+  "n_test": 16,
+  "coord_scale_mm": [
+    144.0,
+    104.0,
+    105.0
+  ],
+  "note": "Synthetic mixed bowel-like dry sources with simple 9-sensor propagation; use the full generated dataset for final training."
+}

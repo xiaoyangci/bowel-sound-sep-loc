@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Training outputs
+runs/
+**/runs/
+*.pt
+*.pth
+*.ckpt
+*.log
+nohup.out
+
+# Large generated datasets
+*.npy
+*.npz
+!examples/tiny_short_dataset/**/*.npz
+
+# Local / OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large simulation / media files
+*.mph
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.docx
+*.xlsx
+
+# Full generated source libraries are intentionally excluded.
+sep_loc_dataset_builder/data/
