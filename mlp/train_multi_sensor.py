@@ -28,9 +28,7 @@ from mlp_acoustics.multi_sensor import (
 def serialize_config(cfg: AcousticConfig) -> dict:
     out = {}
     for key, value in cfg.__dict__.items():
-        if key == "materials":
-            out[key] = {name: mat.__dict__ for name, mat in value.items()}
-        elif isinstance(value, Path):
+        if isinstance(value, Path):
             out[key] = str(value)
         else:
             out[key] = value

@@ -14,7 +14,7 @@ MLP_ROOT = WORK_ROOT / "mlp"
 if MLP_ROOT.exists():
     sys.path.insert(0, str(MLP_ROOT))
 
-from mlp_acoustics.config import AcousticConfig, Material
+from mlp_acoustics.config import AcousticConfig
 from mlp_acoustics.multi_sensor import (
     MultiFeatureNormalizer,
     MultiOutputNormalizer,
@@ -35,9 +35,7 @@ class SensorTemplate:
 def load_config(payload: dict) -> AcousticConfig:
     cfg = AcousticConfig()
     for key, value in payload.items():
-        if key == "materials":
-            cfg.materials = {name: Material(**mat) for name, mat in value.items()}
-        elif key in {"data_root", "output_dir"} and value is not None:
+        if key in {"data_root", "output_dir", "source_split_file"} and value is not None:
             setattr(cfg, key, Path(value))
         elif hasattr(cfg, key):
             setattr(cfg, key, value)

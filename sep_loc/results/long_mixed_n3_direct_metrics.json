@@ -1,0 +1,16 @@
+{
+  "checkpoint": "runs/sep_loc_tasnet_dprnn_long_mixed_n3_direct_bs2_w2/best.pt",
+  "split": "test",
+  "best_epoch": 122,
+  "best_val_loss": 0.00217760070838267,
+  "n_source_instances": 1800,
+  "separation_mse_mean": 0.0008238468435592949,
+  "si_sdr_db_mean": 14.747845649719238,
+  "dry_mse_mean": 0.00019046204397454858,
+  "dry_si_sdr_db_mean": 15.676642417907715,
+  "coord_error_mm_mean": 7.5237274169921875,
+  "coord_error_mm_median": 5.875096321105957,
+  "coord_error_mm_p90": 14.310151100158691,
+  "gaussian_score_mean": 0.9110887050628662,
+  "gaussian_score_median": 0.9577716588973999
+}

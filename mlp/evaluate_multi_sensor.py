@@ -8,7 +8,7 @@ import torch
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from mlp_acoustics.config import AcousticConfig, Material
+from mlp_acoustics.config import AcousticConfig
 from mlp_acoustics.data import list_source_files, source_id_from_path, split_source_files
 from mlp_acoustics.multi_sensor import (
     MultiFeatureNormalizer,
@@ -36,9 +36,7 @@ def parse_args() -> argparse.Namespace:
 def load_config(payload: dict) -> AcousticConfig:
     cfg = AcousticConfig()
     for key, value in payload.items():
-        if key == "materials":
-            cfg.materials = {name: Material(**mat) for name, mat in value.items()}
-        elif key in {"data_root", "output_dir", "source_split_file"} and value is not None:
+        if key in {"data_root", "output_dir", "source_split_file"} and value is not None:
             setattr(cfg, key, Path(value))
         elif hasattr(cfg, key):
             setattr(cfg, key, value)
@@ -84,7 +82,6 @@ def evaluate_split(
         "source_ids": [source_id_from_path(path) for path in files],
         "metrics": {
             "target9": metrics,
-            "all_points": metrics,
         },
     }
 

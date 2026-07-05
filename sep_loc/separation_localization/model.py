@@ -94,7 +94,7 @@ def _match_time_length(x: torch.Tensor, n_times: int) -> torch.Tensor:
 
 class ConvTasNetDPRNNSepLoc(nn.Module):
     """
-    Final short-time bowel-sound separation/localization model.
+    Final bowel-sound separation/localization model.
 
     Input:
         9-channel mixed sensor waveform, shape [B, 9, T].

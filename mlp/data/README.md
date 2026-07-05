@@ -1,12 +1,73 @@
-﻿# Data Directory
+# 数据目录
 
-Large acoustic transfer-function data are intentionally not committed.
+完整的声学传递函数数据集因文件体积较大，未全部提交至本仓库。
 
-Expected full-data layout:
+为便于格式参考和检查，本仓库在 data 目录下提供了一小部分示例 CSV 文件。
+具体来说，以下文件夹包含了代表性的样例文件：
+
+```text
+mlp/data/9sensors/
+mlp/data/allsensors/
+```
+
+每个文件夹当前包含一个代表性的传递函数 CSV 文件，用于展示预期的文件格式、
+命名约定和数据组织方式。
+
+预期的完整数据布局为：
 
 ```text
 mlp/data/9sensors/9sensors_{source_id}.csv
 mlp/data/allsensors/allsensors_{source_id}.csv
 ```
 
-Only README placeholders are tracked here. Keep full transfer-function CSV files on the workstation/server or external storage.
+其中 `{source_id}` 表示声源点索引。
+
+完整的传递函数 CSV 文件应保存在工作站、服务器或外部存储中，在运行完整训练
+或评估时复制到相应目录。
+
+## 样例文件格式
+
+`9sensors/9sensors_1.csv` 和 `allsensors/allsensors_1.csv` 是声学代理模型的
+代表性 COMSOL 导出传递函数文件。
+
+每个 CSV 文件对应一个固定的声源位置。每一行表示该声源位置到一个接收点
+在某个频率点的复数声学响应。
+
+重要列说明：
+
+- `point_index`：接收点索引。
+- `x_mm`、`y_mm`、`z_mm`：接收/传感器坐标，单位毫米。
+- `freq_hz`：频率点。
+- `real`、`imag`：复数声压 / 声学传递响应的实部与虚部。
+- `abs`、`arg`：由复数响应推导的幅度与相位。
+- `xs_mm`、`ys_mm`、`zs_mm`：声源坐标，单位毫米。
+
+声学代理模型学习以下映射：
+
+```text
+（声源坐标，接收/传感器坐标，频率）→ 复数传递响应
+```
+
+实际应用中，模型以声源坐标、接收点坐标和频率为输入，预测复数传递响应，
+通常以 `real` 和 `imag` 表示。
+
+## `9sensors` 与 `allsensors` 的区别
+
+### `9sensors`
+
+`9sensors` 文件包含每个声源位置到 9 个体表接收点的声学传递响应。
+
+这 9 个接收点模拟最终的临床多通道采集设置。它们与下游分离-定位任务中
+使用的传感器点为同一类型，该任务处理 9 通道体表肠鸣音信号。
+
+因此，`9sensors` 数据与最终应用场景和下游 sep-loc 任务直接相关。
+
+### `allsensors`
+
+`allsensors` 文件包含每个声源位置到更多接收点的声学传递响应。
+
+与 9 个体表传感器相比，这些额外的接收点提供了更密集的声场空间观测。
+
+在本 GitHub 发布版本中，最终的多输出代理模型在 `9sensors` 目标设置上
+进行训练和评估。`allsensors` 文件作为代表性格式示例保留，也可作为未来
+可能的全声场代理实验的基础材料。

@@ -1,0 +1,4 @@
+slot,matched_pred_slot,coord_error_mm,dry_mse,dry_si_sdr_db
+0,2,23.117,0.000739442,9.200
+1,0,4.770,3.85477e-05,18.061
+2,1,20.992,0.00090147,5.449

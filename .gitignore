@@ -17,7 +17,7 @@ nohup.out
 # Large generated datasets
 *.npy
 *.npz
-!examples/tiny_short_dataset/**/*.npz
+!sep_loc/examples/tiny_short_dataset/**/*.npz
 
 # Local / OS / IDE
 .DS_Store

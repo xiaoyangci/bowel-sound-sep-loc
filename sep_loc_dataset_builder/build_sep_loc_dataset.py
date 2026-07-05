@@ -29,7 +29,7 @@ from mlp_transfer import MlpTransferPredictor
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DEFAULT_SOURCE_LIBRARY_10K = PROJECT_ROOT / "config" / "source_library_base254_support_10k.csv"
-DEFAULT_SIGNAL_DIR = PROJECT_ROOT / "data" / "source_signals_literature_mixed_0p4s_500"
+DEFAULT_SIGNAL_DIR = PROJECT_ROOT / "data" / "source_signals_literature_mixed_8s_2000"
 DEFAULT_SOURCE_POINTS = DEFAULT_SOURCE_LIBRARY_10K
 DEFAULT_MLP_TEMPLATE = MLP_ROOT / "data" / "9sensors" / "9sensors_1.csv"
 

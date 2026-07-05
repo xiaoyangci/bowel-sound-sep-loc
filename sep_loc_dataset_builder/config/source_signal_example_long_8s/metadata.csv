@@ -1,0 +1,2 @@
+signal_index,duration_s,n_episodes,n_components,type_sequence,noise_std_before_norm,band_low_hz,band_high_hz,peak_abs_after,rms_after,csv
+0,8.1,1,6,CRS,0.001,50.0,1200.0,1.0,0.0257458241062438,sep_loc_dataset_builder\config\source_signal_example_long_8s\literature_mixed_bowel_source_long_0000.csv

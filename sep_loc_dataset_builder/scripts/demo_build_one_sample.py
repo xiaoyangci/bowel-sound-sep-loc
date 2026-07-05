@@ -26,7 +26,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build and visualize one full n-source sep-loc dataset sample.")
     parser.add_argument("--output-dir", type=Path, default=WORK_ROOT / "sep_loc" / "runs" / "dataset_build_demo_n3")
     parser.add_argument("--n-sources", type=int, default=3)
-    parser.add_argument("--signal-dir", type=Path, default=PROJECT_ROOT / "data" / "source_signals_literature_mixed_0p4s_500")
+    parser.add_argument("--signal-dir", type=Path, default=PROJECT_ROOT / "data" / "source_signals_literature_mixed_8s_2000")
     parser.add_argument("--source-points", type=Path, default=PROJECT_ROOT / "config" / "source_library_base254_support_10k.csv")
     parser.add_argument("--checkpoint", type=Path, default=WORK_ROOT / "mlp" / "runs" / "coord_decoder9_source_raw_no_cavity_lr3e4_e150" / "best.pt")
     parser.add_argument("--template-csv", type=Path, default=WORK_ROOT / "mlp" / "data" / "9sensors" / "9sensors_1.csv")

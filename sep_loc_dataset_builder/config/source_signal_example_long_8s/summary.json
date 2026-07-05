@@ -1,0 +1,14 @@
+{
+  "num_signals": 1,
+  "fs": 12000,
+  "duration_s": 8.1,
+  "seed": 2027,
+  "model": "Mixed timeline of Du et al. IWC-constrained episodes.",
+  "band_limit_hz": [
+    50.0,
+    1200.0
+  ],
+  "metadata_csv": "metadata.csv",
+  "episodes_csv": "episodes.csv",
+  "components_csv": "components.csv"
+}
