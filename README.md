@@ -65,9 +65,9 @@ Conv-TasNet + DPRNN 分离定位模型
 
 ## 可视化结果
 
-下面是一条测试样本的完整效果展示：
+下面是一条定位效果较好的测试样本完整展示：
 
-![pipeline overview](pipeline_visual_demo/visual_results/long_pipeline_sample0/07_pipeline_overview.png)
+![pipeline overview](pipeline_visual_demo/visual_results/long_pipeline_sample2/07_pipeline_overview.png)
 
 完整可视化样例见：
 
@@ -233,8 +233,8 @@ python -u visualize_full_pipeline.py \
   --dataset-dir ../sep_loc_dataset_builder/runs/sep_loc_dataset_long_mixed_n3 \
   --checkpoint ../sep_loc/runs/sep_loc_tasnet_dprnn_long_mixed_n3_direct_bs2_w2/best.pt \
   --split test \
-  --sample-index 0 \
-  --output-dir visual_results/long_pipeline_sample0 \
+  --sample-index 2 \
+  --output-dir visual_results/long_pipeline_sample2 \
   --device cuda
 ```
 
